@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52">
+  <defs>
+    <linearGradient id="embShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#002b5c" />
+      <stop offset="100%" stop-color="#07478f" />
+    </linearGradient>
+    <linearGradient id="embGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+  </defs>
+
+  <!-- Circular Outer Ring -->
+  <circle cx="26" cy="26" r="24" fill="#ffffff" stroke="#002b5c" stroke-width="2.5" />
+  <!-- Inner Shield -->
+  <circle cx="26" cy="26" r="21" fill="url(#embShield)" stroke="#f59e0b" stroke-width="1.5" />
+  
+  <!-- 3D Monolithic AAC Blocks Icon -->
+  <polygon points="26,13 36,18 26,23 16,18" fill="url(#embGold)" />
+  <polygon points="16,18 26,23 26,32 16,27" fill="#d97706" />
+  <polygon points="26,23 36,18 36,27 26,32" fill="#f59e0b" />
+
+  <!-- Monogram text -->
+  <text x="26" y="42" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="8.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.8">SAIIL</text>
+</svg>

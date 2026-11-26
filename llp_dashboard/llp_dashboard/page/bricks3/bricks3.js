@@ -62,30 +62,27 @@ frappe.pages['bricks3'].on_page_load = function(wrapper) {
                 </div>
             </div>
 
-            <!-- Charts Section -->
-            <div class="row mb-4">
-                <div class="col-md-6">
-                    <div class="card p-3 shadow-sm border-0" style="background: var(--card-bg); border-radius: 8px;">
-                        <div id="item-group-chart" style="width: 100%; height: 380px;"></div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="card p-3 shadow-sm border-0" style="background: var(--card-bg); border-radius: 8px;">
-                        <div id="brick-chart" style="width: 100%; height: 380px;"></div>
-                    </div>
-                </div>
-            </div>
-
+            <!-- Single Drill-Down Chart Section -->
             <div class="row">
                 <div class="col-md-12">
                     <div class="card p-3 shadow-sm border-0" style="background: var(--card-bg); border-radius: 8px;">
-                        <div id="warehouse-chart" style="width: 100%; height: 400px;"></div>
+                        <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                            <span id="chart-breadcrumb" class="font-weight-bold text-muted" style="font-size: 13px;">Level: Warehouses (Click a bar to drill down)</span>
+                            <button id="chart-back-btn" class="btn btn-default btn-xs" style="display: none;"><i class="fa fa-arrow-left"></i> Back</button>
+                        </div>
+                        <div id="drilldown-chart" style="width: 100%; height: 420px;"></div>
                     </div>
                 </div>
             </div>
 
         </div>
     `);
+
+    let rawStockData = [];
+    let currentLevel = 'warehouse'; // 'warehouse', 'item_group', 'item'
+    let selectedWarehouse = null;
+    let selectedItemGroup = null;
+    let chartInstance = null;
 
     // Toggle dropdown visibility and close others when clicking outside
     $(document).on('click', function(e) {
@@ -116,7 +113,6 @@ frappe.pages['bricks3'].on_page_load = function(wrapper) {
     updateDashboard({});
 
     function updateDashboard(filters) {
-        // 1. Update filter option checkboxes dynamically based on current selections
         frappe.call({
             method: "llp_dashboard.llp_dashboard.page.bricks3.bricks3.get_brick_filter_options",
             args: filters,
@@ -127,16 +123,12 @@ frappe.pages['bricks3'].on_page_load = function(wrapper) {
             }
         });
 
-        // 2. Fetch stock data for the charts
         frappe.call({
             method: "llp_dashboard.llp_dashboard.page.bricks3.bricks3.get_brick_stock",
             args: filters,
             callback: function(r) {
-                if (r.message) {
-                    renderAllCharts(r.message);
-                } else {
-                    renderAllCharts([]);
-                }
+                rawStockData = r.message || [];
+                renderDrilldownChart();
             }
         });
     }
@@ -148,7 +140,6 @@ frappe.pages['bricks3'].on_page_load = function(wrapper) {
 
         let cbStyle = "display: block; margin-bottom: 4px; font-size: 12px; cursor: pointer; font-weight: normal;";
 
-        // Item Groups
         let $groupContainer = $('#item-group-checkboxes').empty();
         options.item_groups.forEach(g => {
             let isChecked = checkedGroups.includes(g) ? 'checked' : '';
@@ -159,9 +150,7 @@ frappe.pages['bricks3'].on_page_load = function(wrapper) {
             `);
         });
 
-        // Warehouses (grey out or disable if invalid under current filter combination)
         let $whContainer = $('#warehouse-checkboxes').empty();
-        // To find all absolute master warehouses, we check options or let valid list handle active ones
         options.warehouses.forEach(w => {
             let isChecked = checkedWarehouses.includes(w) ? 'checked' : '';
             $whContainer.append(`
@@ -171,7 +160,6 @@ frappe.pages['bricks3'].on_page_load = function(wrapper) {
             `);
         });
 
-        // Items
         let $itemContainer = $('#item-checkboxes').empty();
         options.items.forEach(i => {
             let isChecked = checkedItems.includes(i) ? 'checked' : '';
@@ -208,6 +196,10 @@ frappe.pages['bricks3'].on_page_load = function(wrapper) {
         let selectedWarehouses = $('.warehouse-cb:checked').map(function() { return this.value; }).get();
         let selectedItems = $('.item-cb:checked').map(function() { return this.value; }).get();
 
+        currentLevel = 'warehouse';
+        selectedWarehouse = null;
+        selectedItemGroup = null;
+
         updateDashboard({
             item_groups: selectedGroups,
             warehouses: selectedWarehouses,
@@ -218,76 +210,115 @@ frappe.pages['bricks3'].on_page_load = function(wrapper) {
     $('#reset-filters').on('click', function() {
         $('.filter-checkbox').prop('checked', false);
         updateDropdownLabels();
+        currentLevel = 'warehouse';
+        selectedWarehouse = null;
+        selectedItemGroup = null;
         updateDashboard({});
     });
 
-    function renderAllCharts(data) {
-        renderItemGroupChart(data);
-        renderItemChart(data);
-        renderWarehouseChart(data);
+    // Chart initialization and drill-down rendering
+    function getChartInstance() {
+        if (!chartInstance) {
+            let chartDom = document.getElementById('drilldown-chart');
+            chartInstance = echarts.init(chartDom);
+            window.addEventListener('resize', () => chartInstance.resize());
+
+            // Handle click events for drill-down
+            chartInstance.off('click');
+            chartInstance.on('click', function(params) {
+                if (currentLevel === 'warehouse') {
+                    selectedWarehouse = params.name;
+                    currentLevel = 'item_group';
+                    renderDrilldownChart();
+                } else if (currentLevel === 'item_group') {
+                    selectedItemGroup = params.name;
+                    currentLevel = 'item';
+                    renderDrilldownChart();
+                }
+            });
+        }
+        return chartInstance;
     }
 
-    function renderItemGroupChart(data) {
-        let groupData = {};
-        data.forEach(row => {
-            let group = row.item_group || 'Unassigned';
-            groupData[group] = (groupData[group] || 0) + flt(row.actual_qty);
-        });
+    function renderDrilldownChart() {
+        let myChart = getChartInstance();
+        let categories = [];
+        let values = [];
+        let titleText = '';
+        let color = '#3f51b5';
 
-        let chartDom = document.getElementById('item-group-chart');
-        let myChart = echarts.init(chartDom);
-        
+        if (currentLevel === 'warehouse') {
+            $('#chart-breadcrumb').text('Level: Warehouses (Click a warehouse to view item groups)');
+            $('#chart-back-btn').hide();
+
+            let whData = {};
+            rawStockData.forEach(row => {
+                whData[row.warehouse] = (whData[row.warehouse] || 0) + flt(row.actual_qty);
+            });
+            categories = Object.keys(whData);
+            values = Object.values(whData);
+            titleText = 'Stock Balance by Warehouse';
+            color = '#3f51b5';
+
+        } else if (currentLevel === 'item_group') {
+            $('#chart-breadcrumb').text(`Warehouse: ${selectedWarehouse} > Item Groups (Click an item group to view items)`);
+            $('#chart-back-btn').show();
+
+            let groupData = {};
+            rawStockData.forEach(row => {
+                if (row.warehouse === selectedWarehouse) {
+                    let g = row.item_group || 'Unassigned';
+                    groupData[g] = (groupData[g] || 0) + flt(row.actual_qty);
+                }
+            });
+            categories = Object.keys(groupData);
+            values = Object.values(groupData);
+            titleText = `Item Groups in ${selectedWarehouse}`;
+            color = '#4caf50';
+
+        } else if (currentLevel === 'item') {
+            $('#chart-breadcrumb').text(`Warehouse: ${selectedWarehouse} > Group: ${selectedItemGroup} > Items`);
+            $('#chart-back-btn').show();
+
+            let itemData = {};
+            rawStockData.forEach(row => {
+                let g = row.item_group || 'Unassigned';
+                if (row.warehouse === selectedWarehouse && g === selectedItemGroup) {
+                    let itemName = row.item_name || row.item_code;
+                    itemData[itemName] = (itemData[itemName] || 0) + flt(row.actual_qty);
+                }
+            });
+            categories = Object.keys(itemData);
+            values = Object.values(itemData);
+            titleText = `Items in ${selectedItemGroup} (${selectedWarehouse})`;
+            color = '#ff5722';
+        }
+
         let option = {
-            title: { text: 'Stock by Item Group', left: 'center', textStyle: { fontSize: 14 } },
-            tooltip: { trigger: 'axis' },
+            title: { text: titleText, left: 'center', textStyle: { fontSize: 14 } },
+            tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
             grid: { top: '15%', bottom: '25%', left: '10%', right: '5%' },
-            xAxis: { type: 'category', data: Object.keys(groupData), axisLabel: { interval: 0, rotate: 25, fontSize: 10 } },
-            yAxis: { type: 'value', name: 'Qty' },
-            series: [{ data: Object.values(groupData), type: 'bar', itemStyle: { color: '#4caf50' } }]
-        };
-        myChart.setOption(option, true);
-        window.addEventListener('resize', () => myChart.resize());
-    }
-
-    function renderItemChart(data) {
-        let chartData = {};
-        data.forEach(row => {
-            chartData[row.item_name] = (chartData[row.item_name] || 0) + flt(row.actual_qty);
-        });
-
-        let chartDom = document.getElementById('brick-chart');
-        let myChart = echarts.init(chartDom);
-        
-        let option = {
-            title: { text: 'Stock by Brick Item', left: 'center', textStyle: { fontSize: 14 } },
-            tooltip: { trigger: 'axis' },
-            grid: { top: '15%', bottom: '25%', left: '10%', right: '5%' },
-            xAxis: { type: 'category', data: Object.keys(chartData), axisLabel: { interval: 0, rotate: 25, fontSize: 10 } },
-            yAxis: { type: 'value', name: 'Qty' },
-            series: [{ data: Object.values(chartData), type: 'bar', itemStyle: { color: '#ff5722' } }]
-        };
-        myChart.setOption(option, true);
-        window.addEventListener('resize', () => myChart.resize());
-    }
-
-    function renderWarehouseChart(data) {
-        let warehouseData = {};
-        data.forEach(row => {
-            warehouseData[row.warehouse] = (warehouseData[row.warehouse] || 0) + flt(row.actual_qty);
-        });
-
-        let chartDom = document.getElementById('warehouse-chart');
-        let myChart = echarts.init(chartDom);
-        
-        let option = {
-            title: { text: 'Stock Balance by Warehouse', left: 'center', textStyle: { fontSize: 15 } },
-            tooltip: { trigger: 'axis' },
-            grid: { top: '15%', bottom: '20%', left: '8%', right: '3%' },
-            xAxis: { type: 'category', data: Object.keys(warehouseData), axisLabel: { interval: 0, rotate: 20, fontSize: 11 } },
+            xAxis: { 
+                type: 'category', 
+                data: categories, 
+                axisLabel: { interval: 0, rotate: 25, fontSize: 11 } 
+            },
             yAxis: { type: 'value', name: 'Actual Qty' },
-            series: [{ data: Object.values(warehouseData), type: 'bar', itemStyle: { color: '#3f51b5' } }]
+            series: [{ data: values, type: 'bar', itemStyle: { color: color } }]
         };
+
         myChart.setOption(option, true);
-        window.addEventListener('resize', () => myChart.resize());
     }
+
+    // Back button event handler
+    $('#chart-back-btn').on('click', function() {
+        if (currentLevel === 'item') {
+            currentLevel = 'item_group';
+            selectedItemGroup = null;
+        } else if (currentLevel === 'item_group') {
+            currentLevel = 'warehouse';
+            selectedWarehouse = null;
+        }
+        renderDrilldownChart();
+    });
 };

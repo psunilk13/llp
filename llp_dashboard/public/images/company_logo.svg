@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" width="200" height="64">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#002b5c" />
+      <stop offset="100%" stop-color="#07478f" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+  </defs>
+
+  <!-- Emblem Background: Sleek Hexagonal Seal -->
+  <polygon points="26,6 46,6 56,23 46,40 26,40 16,23" fill="url(#shieldGrad)" stroke="#f59e0b" stroke-width="2" />
+  
+  <!-- 3D Monolithic AAC Blocks Icon inside Shield -->
+  <!-- Block 1 Top -->
+  <polygon points="36,12 46,17 36,22 26,17" fill="url(#goldGrad)" />
+  <!-- Block 1 Left Face -->
+  <polygon points="26,17 36,22 36,30 26,25" fill="#d97706" />
+  <!-- Block 1 Right Face -->
+  <polygon points="36,22 46,17 46,25 36,30" fill="#f59e0b" />
+
+  <!-- Geometric Accent Line -->
+  <line x1="16" y1="23" x2="56" y2="23" stroke="#ffffff" stroke-width="0.8" opacity="0.4" />
+
+  <!-- Monogram text under block -->
+  <text x="36" y="37" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="6.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">SAIIL</text>
+
+  <!-- Brand Typography -->
+  <text x="66" y="24" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="14.5" fill="#002b5c" letter-spacing="0.4">AMARAVATHI</text>
+  <text x="66" y="35" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="8.5" fill="#d97706" letter-spacing="1.2">INFRA INDUSTRIES</text>
+</svg>

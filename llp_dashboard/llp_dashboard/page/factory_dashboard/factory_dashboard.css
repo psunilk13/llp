@@ -1,0 +1,609 @@
+/* Factory Dashboard - Executive Wallboard CSS matching SREE AMARAVATHI visual spec */
+:root {
+    --navy-dark: #002b5c;
+    --navy-primary: #003875;
+    --navy-header: #072d63;
+    --navy-accent: #0f4c81;
+    --gold-accent: #f59e0b;
+    --green-good: #bbf7d0;
+    --green-good-text: #14532d;
+    --yellow-low: #fef08a;
+    --yellow-low-text: #713f12;
+    --red-out: #fecaca;
+    --red-out-text: #7f1d1d;
+    --card-border: #93c5fd;
+    --bg-page: #f0f4f9;
+}
+
+/* ELIMINATE NESTED NAVBAR INSIDE WORKSPACE IFRAME */
+html.in-iframe,
+body.in-iframe {
+    padding-top: 0px !important;
+    margin: 0px !important;
+    background: transparent !important;
+}
+
+html.in-iframe #navbar,
+html.in-iframe .navbar,
+html.in-iframe header,
+html.in-iframe header.navbar,
+html.in-iframe .page-head,
+html.in-iframe .page-breadcrumbs,
+html.in-iframe .sidebar,
+body.in-iframe #navbar,
+body.in-iframe .navbar,
+body.in-iframe header,
+body.in-iframe header.navbar,
+body.in-iframe .page-head,
+body.in-iframe .page-breadcrumbs,
+body.in-iframe .sidebar {
+    display: none !important;
+    height: 0px !important;
+    min-height: 0px !important;
+    max-height: 0px !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.in-iframe .page-container,
+html.in-iframe .main-section,
+html.in-iframe .layout-main-section,
+html.in-iframe .page-wrapper,
+body.in-iframe .page-container,
+body.in-iframe .main-section,
+body.in-iframe .layout-main-section,
+body.in-iframe .page-wrapper {
+    padding: 0px !important;
+    margin: 0px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.fd-container {
+    background-color: var(--bg-page);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+    padding: 8px 14px 14px 14px;
+    min-height: calc(100vh - 60px);
+}
+
+/* TOP HEADER BANNER - COMPACT TO FIT VIEWPORT */
+.fd-header-banner {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 6px 16px;
+    box-shadow: 0 2px 8px rgba(0, 43, 92, 0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    border: 1px solid #e2e8f0;
+    position: relative;
+    overflow: hidden;
+}
+
+.fd-logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fd-company-logo-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 2px solid #e2e8f0;
+    padding-right: 14px;
+}
+
+.fd-company-logo-img {
+    height: 44px;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+    display: block;
+}
+
+.fd-company-title {
+    font-size: 19px;
+    font-weight: 900;
+    color: #002b5c;
+    letter-spacing: 0.3px;
+    margin: 0;
+    line-height: 1.1;
+}
+
+/* Header Right - Factory Dashboard & Date */
+.fd-header-right {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #072d63 0%, #003875 100%);
+    border-radius: 8px;
+    padding: 4px 14px;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 43, 92, 0.2);
+    gap: 14px;
+}
+
+.fd-hdr-title {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.fd-date-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.fd-date-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.fd-date-val {
+    background: #ffffff;
+    color: #002b5c;
+    font-weight: 900;
+    font-size: 12.5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+/* CARDS COMMON */
+.fd-card {
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1.5px solid var(--card-border);
+    box-shadow: 0 2px 8px rgba(0, 43, 92, 0.04);
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.fd-card-header {
+    background: linear-gradient(90deg, #072d63 0%, #003875 100%);
+    color: #ffffff;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.fd-card-header .fd-title-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fd-height-selector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: none;
+}
+
+.fd-select-height {
+    background: #ffffff;
+    color: #002b5c;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 1px 8px;
+    border-radius: 4px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+/* MATRIX TABLE */
+.fd-table-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.fd-table-matrix th,
+.fd-table-matrix td {
+    border: 1.5px solid #cbd5e1;
+    padding: 4px 2px;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+.fd-th-group {
+    background: #dbeafe;
+    color: #002b5c;
+    font-weight: 800;
+    font-size: 11.5px;
+    padding: 3px 2px !important;
+}
+
+.fd-th-sub {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 11.5px;
+    padding: 3px 2px !important;
+}
+
+.fd-td-length {
+    background: #dbeafe;
+    color: #002b5c;
+    font-weight: 900;
+    font-size: 12.5px;
+    width: 65px;
+}
+
+/* Cell Status Colors */
+.fd-cell-good {
+    background-color: var(--green-good) !important;
+    color: var(--green-good-text) !important;
+    font-weight: 800;
+    font-size: 12.5px;
+}
+
+.fd-cell-low {
+    background-color: var(--yellow-low) !important;
+    color: var(--yellow-low-text) !important;
+    font-weight: 800;
+    font-size: 12.5px;
+}
+
+.fd-cell-out {
+    background-color: var(--red-out) !important;
+    color: var(--red-out-text) !important;
+    font-weight: 800;
+    font-size: 12.5px;
+}
+
+/* STOCK STATS UNDER MATRIX - FIXED NO-WRAP KPI PILL */
+.fd-stock-footer-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: #f8fafc;
+    border-top: 1.5px solid #e2e8f0;
+}
+
+.fd-pill-total-stock {
+    flex: 2;
+    min-width: 240px;
+    display: flex;
+    align-items: stretch;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid #003875;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.fd-pill-label {
+    background: linear-gradient(90deg, #072d63 0%, #003875 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    white-space: nowrap;
+}
+
+.fd-pill-val {
+    flex: 1;
+    background: #dcfce7;
+    color: #14532d;
+    font-size: 17px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    letter-spacing: 0.3px;
+    white-space: nowrap !important;
+}
+
+.fd-status-stat-card {
+    flex: 1;
+    min-width: 90px;
+    border-radius: 8px;
+    padding: 3px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1.5px solid;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.fd-stat-available {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #14532d;
+}
+
+.fd-stat-low {
+    background: #fef9c3;
+    border-color: #fde047;
+    color: #713f12;
+}
+
+.fd-stat-out {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #7f1d1d;
+}
+
+.fd-stat-title {
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 2px;
+    white-space: nowrap;
+}
+
+.fd-stat-num {
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+/* RAW MATERIAL STATUS TABLE */
+.fd-table-rm {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.fd-table-rm th {
+    background: #f1f5f9;
+    color: #002b5c;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3.5px 6px;
+    border: 1px solid #cbd5e1;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.fd-table-rm td {
+    padding: 2.5px 6px;
+    font-size: 11px;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.fd-rm-row:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.fd-rm-item-col {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.fd-rm-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.fd-val-col {
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* BOTTOM SECTION GRID - 2 EQUAL CARDS (SALES & PAYMENTS) */
+.fd-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* STOCK STATUS COLOUR INDICATION DIRECTLY AT BOTTOM OF AAC BRICK STOCK */
+.fd-stock-legend-bottom {
+    padding: 6px 12px;
+    background: #f8fafc;
+    border-top: 1.5px solid #e2e8f0;
+}
+
+.fd-legend-title-bar {
+    font-size: 11px;
+    font-weight: 800;
+    color: #002b5c;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.fd-legend-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 100%;
+}
+
+.fd-legend-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 1px solid;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.fd-swatch-card-good {
+    background-color: #dcfce7;
+    border-color: #86efac;
+    color: #14532d;
+}
+
+.fd-swatch-card-low {
+    background-color: #fef9c3;
+    border-color: #fde047;
+    color: #713f12;
+}
+
+.fd-swatch-card-out {
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+    color: #7f1d1d;
+}
+
+.fd-legend-swatch {
+    width: 18px;
+    height: 12px;
+    border-radius: 2px;
+    border: 1px solid rgba(0,0,0,0.2);
+    flex-shrink: 0;
+}
+
+/* SUB CARDS IN SALES & PAYMENTS */
+.fd-sub-cards-wrap {
+    display: flex;
+    gap: 8px;
+    padding: 6px 10px;
+}
+
+.fd-sub-stat-card {
+    flex: 1;
+    border-radius: 8px;
+    padding: 6px 10px;
+    border: 1.5px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fd-sub-stat-header {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #475569;
+    margin-bottom: 3px;
+    white-space: nowrap;
+}
+
+.fd-sub-stat-value {
+    font-size: 17px;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+/* Card Themes */
+.fd-theme-light-blue {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+}
+
+.fd-theme-green {
+    background: #dcfce7;
+    border-color: #86efac;
+}
+
+.fd-theme-amber {
+    background: #fef9c3;
+    border-color: #fde047;
+}
+
+/* Clean White Theme for Payments Summary KPIs (No background color) */
+.fd-theme-white {
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.fd-theme-white .fd-sub-stat-header {
+    color: #475569 !important;
+}
+
+.fd-theme-white .fd-sub-stat-value {
+    color: #0f172a !important;
+}
+
+/* LEGEND CARD */
+.fd-legend-body {
+    padding: 6px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    justify-content: center;
+}
+
+.fd-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1e293b;
+    white-space: nowrap;
+}
+
+.fd-legend-swatch {
+    width: 26px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(0,0,0,0.15);
+}
+
+.fd-swatch-good { background-color: var(--green-good); border-color: #86efac; }
+.fd-swatch-low { background-color: var(--yellow-low); border-color: #fde047; }
+.fd-swatch-out { background-color: var(--red-out); border-color: #fca5a5; }
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .fd-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Datepicker Elevation & Z-Index */
+.datepicker {
+    z-index: 99999 !important;
+    box-shadow: 0 10px 25px rgba(0, 43, 92, 0.25) !important;
+}
