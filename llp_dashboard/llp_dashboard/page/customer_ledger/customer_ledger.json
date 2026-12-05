@@ -1,0 +1,19 @@
+{
+ "content": null,
+ "creation": "2026-12-05 12:20:48.608316",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-05 12:20:48.608316",
+ "modified_by": "Administrator",
+ "module": "LLP Dashboard",
+ "name": "customer_ledger",
+ "owner": "Administrator",
+ "page_name": "customer_ledger",
+ "roles": [],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Customer Based Ledger"
+}

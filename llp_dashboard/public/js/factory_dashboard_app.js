@@ -62,7 +62,7 @@
                     </div>
 
                     <div class="fd-header-right">
-                        <span class="fd-hdr-title"><i class="fa fa-dashboard mr-1"></i> FACTORY DASHBOARD</span>
+                        <span class="fd-hdr-title"><i class="fa fa-dashboard mr-1"></i> <span class="fd-hdr-title-text">FACTORY DASHBOARD</span></span>
                         <div class="fd-date-box">
                             <i class="fa fa-calendar-check-o fd-date-label"></i>
                             <span class="fd-date-label">Date :</span>
@@ -71,6 +71,21 @@
                     </div>
                 </div>
 
+                <!-- 3-TAB FACTORY WORKSPACE BAR -->
+                <div class="fd-tabs-bar" role="tablist" aria-label="Factory Workspace Reports">
+                    <button type="button" class="fd-tab-btn active" data-fd-tab="dashboard" role="tab" aria-selected="true">
+                        <i class="fa fa-dashboard"></i> Factory Dashboard
+                    </button>
+                    <button type="button" class="fd-tab-btn" data-fd-tab="invoice_ledger" role="tab" aria-selected="false">
+                        <i class="fa fa-file-text-o"></i> Customer Invoice Ledger
+                    </button>
+                    <button type="button" class="fd-tab-btn" data-fd-tab="customer_ledger" role="tab" aria-selected="false">
+                        <i class="fa fa-users"></i> Customer Based Ledger
+                    </button>
+                </div>
+
+                <!-- TAB 1: FACTORY DASHBOARD WALLBOARD -->
+                <div class="fd-tab-panel active" data-fd-panel="dashboard">
                 <!-- TOP GRID: AAC STOCK MATRIX (LEFT) + RAW MATERIALS (RIGHT) -->
                 <div class="fd-top-grid">
                     <!-- LEFT COLUMN: AAC STOCK -->
@@ -244,6 +259,17 @@
                         </div>
                     </div>
                 </div>
+                </div>
+
+                <!-- TAB 2: CUSTOMER INVOICE LEDGER -->
+                <div class="fd-tab-panel" data-fd-panel="invoice_ledger">
+                    <div class="fd-ledger-host" data-fd-host="invoice_ledger"></div>
+                </div>
+
+                <!-- TAB 3: CUSTOMER BASED LEDGER -->
+                <div class="fd-tab-panel" data-fd-panel="customer_ledger">
+                    <div class="fd-ledger-host" data-fd-host="customer_ledger"></div>
+                </div>
             </div>
         `);
 
@@ -373,7 +399,90 @@
         // Expose refresh hook so switching back to Workspace updates cleanly
         $container.data('fd-refresh', loadDashboardData);
 
+        let invoiceCtrl = null;
+        let customerCtrl = null;
+
+        function ensureLedgerAssets(done) {
+            const targetHref = '/assets/llp_dashboard/css/customer_ledger.css?v=20261205_4';
+            let link = document.getElementById('llp-ledger-stylesheet-link');
+            if (!link) {
+                link = document.createElement('link');
+                link.id = 'llp-ledger-stylesheet-link';
+                link.rel = 'stylesheet';
+                link.href = targetHref;
+                document.head.appendChild(link);
+            } else if (link.getAttribute('href') !== targetHref) {
+                link.setAttribute('href', targetHref);
+            }
+            if (window.LLPLedgerUI && window.LLPLedgerUI.mountInvoiceLedger) {
+                done();
+            } else {
+                frappe.require('/assets/llp_dashboard/js/customer_ledger_common.js', done);
+            }
+        }
+
+        function switchFactoryTab(tabKey, drillCustomer) {
+            const titles = {
+                dashboard: 'FACTORY DASHBOARD',
+                invoice_ledger: 'CUSTOMER INVOICE LEDGER',
+                customer_ledger: 'CUSTOMER BASED LEDGER',
+            };
+
+            $container.find('.fd-tab-btn').each(function () {
+                const isActive = $(this).data('fd-tab') === tabKey;
+                $(this).toggleClass('active', isActive).attr('aria-selected', isActive ? 'true' : 'false');
+            });
+            $container.find('.fd-tab-panel').each(function () {
+                $(this).toggleClass('active', $(this).data('fd-panel') === tabKey);
+            });
+
+            $container.find('.fd-hdr-title-text').text(titles[tabKey] || 'FACTORY DASHBOARD');
+            $container.find('.fd-date-box').toggle(tabKey === 'dashboard');
+
+            if (tabKey === 'invoice_ledger') {
+                ensureLedgerAssets(function () {
+                    const $host = $container.find('[data-fd-host="invoice_ledger"]');
+                    if (!invoiceCtrl) {
+                        invoiceCtrl = window.LLPLedgerUI.mountInvoiceLedger($host, {
+                            embedded: true,
+                            initialFilters: drillCustomer ? { customer: drillCustomer } : undefined,
+                        });
+                    } else if (drillCustomer) {
+                        invoiceCtrl.setCustomerFilter(drillCustomer);
+                    } else {
+                        invoiceCtrl.reload();
+                    }
+                });
+            } else if (tabKey === 'customer_ledger') {
+                ensureLedgerAssets(function () {
+                    const $host = $container.find('[data-fd-host="customer_ledger"]');
+                    if (!customerCtrl) {
+                        customerCtrl = window.LLPLedgerUI.mountCustomerLedger($host, {
+                            embedded: true,
+                            onSelectCustomer: function (custName) {
+                                switchFactoryTab('invoice_ledger', custName);
+                            },
+                        });
+                    } else {
+                        customerCtrl.reload();
+                    }
+                });
+            }
+        }
+
+        $container.find('.fd-tab-btn').on('click', function () {
+            switchFactoryTab($(this).data('fd-tab'));
+        });
+
         loadDashboardData();
+
+        // Check if URL specified ?tab=invoice_ledger or ?tab=customer_ledger
+        const qp = (window.frappe && frappe.utils && frappe.utils.get_query_params)
+            ? frappe.utils.get_query_params()
+            : {};
+        if (qp.tab === 'invoice_ledger' || qp.tab === 'customer_ledger') {
+            switchFactoryTab(qp.tab, qp.customer);
+        }
     }
 
     function isFactoryDashboardWorkspaceActive() {
