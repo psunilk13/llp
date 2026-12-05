@@ -1,26 +1,123 @@
 /* Factory Dashboard - Executive Wallboard CSS matching SREE AMARAVATHI visual spec */
-:root {
-    --navy-dark: #002b5c;
-    --navy-primary: #003875;
-    --navy-header: #072d63;
-    --navy-accent: #0f4c81;
-    --gold-accent: #f59e0b;
-    --green-good: #bbf7d0;
-    --green-good-text: #14532d;
-    --yellow-low: #fef08a;
-    --yellow-low-text: #713f12;
-    --red-out: #fecaca;
-    --red-out-text: #7f1d1d;
-    --card-border: #93c5fd;
-    --bg-page: #f0f4f9;
+
+/* ==========================================================================
+   1. WORKSPACE & STANDALONE PAGE FULL-FIT LAYOUT OVERRIDES
+   ========================================================================== */
+
+/* Workspace mode (/app/factory-dashboard): eliminate redundant white padding/borders so dashboard fills workspace cleanly */
+body.fd-workspace-active .container.page-body,
+body.fd-workspace-active .page-body,
+body.fd-workspace-active .page-wrapper,
+body.fd-workspace-active .page-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
 }
 
-/* ELIMINATE NESTED NAVBAR INSIDE WORKSPACE IFRAME */
+body.fd-workspace-active .row.layout-main {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+}
+
+body.fd-workspace-active.llp-pagehead-empty [data-page-route="Workspaces"] .layout-main,
+body.fd-workspace-active.llp-pagehead-empty #page-Workspaces .layout-main {
+    height: calc(100vh - 56px) !important;
+    min-height: calc(100vh - 56px) !important;
+}
+
+body.fd-workspace-active [data-page-route="Workspaces"] .layout-main .layout-main-section-wrapper,
+body.fd-workspace-active .layout-main-section-wrapper {
+    padding: 0 !important;
+    margin-top: 0 !important;
+    background-color: #f0f4f9 !important;
+    border-radius: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    height: 100% !important;
+}
+
+body.fd-workspace-active .layout-main-section:not(.edit-mode) {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background-color: #f0f4f9 !important;
+    width: 100% !important;
+}
+
+body.fd-workspace-active .layout-main-section:not(.edit-mode) #editorjs {
+    display: none !important;
+}
+
+body.fd-workspace-active .layout-main-section:not(.edit-mode) .editor-js-container {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+body.fd-workspace-active .layout-main-section:not(.edit-mode) .workspace-footer {
+    padding: 4px 12px 8px 12px !important;
+    height: auto !important;
+    background-color: #f0f4f9 !important;
+}
+
+.fd-ws-host {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Standalone Page mode (/app/factory_dashboard): full 100% width with no 240px left gutter */
+body[data-page-route="factory_dashboard"] .container.page-body,
+body[data-page-route="factory_dashboard"] .page-body,
+body[data-page-route="factory_dashboard"] .page-wrapper,
+body[data-page-route="factory_dashboard"] .page-content,
+#page-factory_dashboard .container.page-body,
+#page-factory_dashboard .page-body,
+#page-factory_dashboard .page-wrapper,
+#page-factory_dashboard .page-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+}
+
+body[data-page-route="factory_dashboard"] .row.layout-main,
+#page-factory_dashboard .row.layout-main {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+}
+
+body[data-page-route="factory_dashboard"] .layout-main-section-wrapper,
+#page-factory_dashboard .layout-main-section-wrapper {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    background-color: #f0f4f9 !important;
+    border-radius: 0 !important;
+}
+
+body[data-page-route="factory_dashboard"] .layout-main-section,
+#page-factory_dashboard .layout-main-section {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background-color: #f0f4f9 !important;
+}
+
+/* ELIMINATE NESTED NAVBAR/SIDEBAR IF EVER LOADED IN AN IFRAME */
 html.in-iframe,
 body.in-iframe {
     padding-top: 0px !important;
     margin: 0px !important;
-    background: transparent !important;
+    background: #f0f4f9 !important;
 }
 
 html.in-iframe #navbar,
@@ -30,13 +127,15 @@ html.in-iframe header.navbar,
 html.in-iframe .page-head,
 html.in-iframe .page-breadcrumbs,
 html.in-iframe .sidebar,
+html.in-iframe .layout-side-section,
 body.in-iframe #navbar,
 body.in-iframe .navbar,
 body.in-iframe header,
 body.in-iframe header.navbar,
 body.in-iframe .page-head,
 body.in-iframe .page-breadcrumbs,
-body.in-iframe .sidebar {
+body.in-iframe .sidebar,
+body.in-iframe .layout-side-section {
     display: none !important;
     height: 0px !important;
     min-height: 0px !important;
@@ -49,36 +148,69 @@ body.in-iframe .sidebar {
 }
 
 html.in-iframe .page-container,
+html.in-iframe .page-body,
 html.in-iframe .main-section,
+html.in-iframe .layout-main,
+html.in-iframe .layout-main-section-wrapper,
 html.in-iframe .layout-main-section,
 html.in-iframe .page-wrapper,
+html.in-iframe .page-content,
 body.in-iframe .page-container,
+body.in-iframe .page-body,
 body.in-iframe .main-section,
+body.in-iframe .layout-main,
+body.in-iframe .layout-main-section-wrapper,
 body.in-iframe .layout-main-section,
-body.in-iframe .page-wrapper {
+body.in-iframe .page-wrapper,
+body.in-iframe .page-content {
     padding: 0px !important;
     margin: 0px !important;
     width: 100% !important;
     max-width: 100% !important;
 }
 
+/* ==========================================================================
+   2. CORE FACTORY DASHBOARD CONTAINER & SCOPED PALETTE
+   ========================================================================== */
+
+.fd-container,
+.fd-container * {
+    box-sizing: border-box;
+}
+
 .fd-container {
-    background-color: var(--bg-page);
+    --fd-navy-dark: #002b5c;
+    --fd-navy-primary: #003875;
+    --fd-navy-header: #072d63;
+    --fd-navy-accent: #0f4c81;
+    --fd-gold-accent: #f59e0b;
+    --fd-green-good: #bbf7d0;
+    --fd-green-good-text: #14532d;
+    --fd-yellow-low: #fef08a;
+    --fd-yellow-low-text: #713f12;
+    --fd-red-out: #fecaca;
+    --fd-red-out-text: #7f1d1d;
+    --fd-card-border: #93c5fd;
+    --fd-bg-page: #f0f4f9;
+
+    width: 100%;
+    max-width: 100%;
+    background-color: var(--fd-bg-page);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     color: #1e293b;
-    padding: 8px 14px 14px 14px;
-    min-height: calc(100vh - 60px);
+    padding: 8px 10px 10px 10px;
 }
 
 /* TOP HEADER BANNER - COMPACT TO FIT VIEWPORT */
 .fd-header-banner {
     background: #ffffff;
     border-radius: 10px;
-    padding: 6px 16px;
+    padding: 5px 14px;
     box-shadow: 0 2px 8px rgba(0, 43, 92, 0.06);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     margin-bottom: 8px;
     border: 1px solid #e2e8f0;
     position: relative;
@@ -88,7 +220,8 @@ body.in-iframe .page-wrapper {
 .fd-logo-section {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    min-width: 0;
 }
 
 .fd-company-logo-wrap {
@@ -96,24 +229,28 @@ body.in-iframe .page-wrapper {
     align-items: center;
     justify-content: center;
     border-right: 2px solid #e2e8f0;
-    padding-right: 14px;
+    padding-right: 12px;
+    flex-shrink: 0;
 }
 
 .fd-company-logo-img {
-    height: 44px;
+    height: 40px;
     width: auto;
-    max-width: 120px;
+    max-width: 110px;
     object-fit: contain;
     display: block;
 }
 
 .fd-company-title {
-    font-size: 19px;
+    font-size: clamp(13.5px, 1.35vw, 19px);
     font-weight: 900;
     color: #002b5c;
     letter-spacing: 0.3px;
     margin: 0;
-    line-height: 1.1;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* Header Right - Factory Dashboard & Date */
@@ -122,18 +259,20 @@ body.in-iframe .page-wrapper {
     align-items: center;
     background: linear-gradient(90deg, #072d63 0%, #003875 100%);
     border-radius: 8px;
-    padding: 4px 14px;
+    padding: 4px 12px;
     color: #ffffff;
     box-shadow: 0 2px 6px rgba(0, 43, 92, 0.2);
-    gap: 14px;
+    gap: 12px;
+    flex-shrink: 0;
 }
 
 .fd-hdr-title {
-    font-size: 14px;
+    font-size: clamp(11.5px, 1vw, 14px);
     font-weight: 900;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
     color: #ffffff;
+    white-space: nowrap;
 }
 
 .fd-date-box {
@@ -144,10 +283,11 @@ body.in-iframe .page-wrapper {
     padding: 2px 8px;
     border-radius: 6px;
     border: 1px solid rgba(255, 255, 255, 0.25);
+    white-space: nowrap;
 }
 
 .fd-date-label {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     color: #ffffff;
 }
@@ -156,8 +296,10 @@ body.in-iframe .page-wrapper {
     background: #ffffff;
     color: #002b5c;
     font-weight: 900;
-    font-size: 12.5px;
-    padding: 2px 8px;
+    font-size: 12px;
+    padding: 2px 6px;
+    width: 96px;
+    text-align: center;
     border-radius: 4px;
     box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
     cursor: pointer;
@@ -165,42 +307,70 @@ body.in-iframe .page-wrapper {
     outline: none;
 }
 
+/* ==========================================================================
+   3. TOP GRID: CSS GRID (REPLACES BOOTSTRAP ROW NEGATIVE MARGINS)
+   ========================================================================== */
+
+.fd-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    gap: 8px;
+    align-items: stretch;
+    margin-bottom: 8px;
+}
+
+.fd-grid-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
 /* CARDS COMMON */
 .fd-card {
     background: #ffffff;
     border-radius: 10px;
-    border: 1.5px solid var(--card-border);
+    border: 1.5px solid var(--fd-card-border);
     box-shadow: 0 2px 8px rgba(0, 43, 92, 0.04);
     overflow: hidden;
     margin-bottom: 8px;
 }
 
+.fd-card-full {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+}
+
 .fd-card-header {
     background: linear-gradient(90deg, #072d63 0%, #003875 100%);
     color: #ffffff;
-    padding: 6px 12px;
+    padding: 5px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 13px;
+    font-size: clamp(11.5px, 0.95vw, 13px);
     font-weight: 800;
     letter-spacing: 0.3px;
     text-transform: uppercase;
+    gap: 8px;
 }
 
 .fd-card-header .fd-title-left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    min-width: 0;
 }
 
 .fd-height-selector {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     text-transform: none;
+    flex-shrink: 0;
 }
 
 .fd-select-height {
@@ -215,18 +385,24 @@ body.in-iframe .page-wrapper {
     cursor: pointer;
 }
 
+.fd-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
 /* MATRIX TABLE */
 .fd-table-matrix {
     width: 100%;
     border-collapse: collapse;
     text-align: center;
+    table-layout: fixed;
 }
 
 .fd-table-matrix th,
 .fd-table-matrix td {
     border: 1.5px solid #cbd5e1;
-    padding: 4px 2px;
-    font-size: 12px;
+    padding: 5px 2px;
+    font-size: clamp(10.5px, 0.9vw, 12.5px);
     line-height: 1.2;
 }
 
@@ -234,15 +410,20 @@ body.in-iframe .page-wrapper {
     background: #dbeafe;
     color: #002b5c;
     font-weight: 800;
-    font-size: 11.5px;
+    font-size: 11px;
     padding: 3px 2px !important;
+}
+
+.fd-th-len {
+    width: 11%;
+    vertical-align: middle !important;
 }
 
 .fd-th-sub {
     background: #e2e8f0;
     color: #0f172a;
     font-weight: 800;
-    font-size: 11.5px;
+    font-size: 11px;
     padding: 3px 2px !important;
 }
 
@@ -250,45 +431,42 @@ body.in-iframe .page-wrapper {
     background: #dbeafe;
     color: #002b5c;
     font-weight: 900;
-    font-size: 12.5px;
-    width: 65px;
+    font-size: clamp(11px, 0.95vw, 12.5px);
 }
 
 /* Cell Status Colors */
 .fd-cell-good {
-    background-color: var(--green-good) !important;
-    color: var(--green-good-text) !important;
+    background-color: var(--fd-green-good) !important;
+    color: var(--fd-green-good-text) !important;
     font-weight: 800;
-    font-size: 12.5px;
 }
 
 .fd-cell-low {
-    background-color: var(--yellow-low) !important;
-    color: var(--yellow-low-text) !important;
+    background-color: var(--fd-yellow-low) !important;
+    color: var(--fd-yellow-low-text) !important;
     font-weight: 800;
-    font-size: 12.5px;
 }
 
 .fd-cell-out {
-    background-color: var(--red-out) !important;
-    color: var(--red-out-text) !important;
+    background-color: var(--fd-red-out) !important;
+    color: var(--fd-red-out-text) !important;
     font-weight: 800;
-    font-size: 12.5px;
 }
 
-/* STOCK STATS UNDER MATRIX - FIXED NO-WRAP KPI PILL */
+/* STOCK STATS UNDER MATRIX - RESPONSIVE NO-CLIP KPI BAR */
 .fd-stock-footer-bar {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 10px;
+    align-items: stretch;
+    gap: 6px;
+    padding: 6px 8px;
     background: #f8fafc;
     border-top: 1.5px solid #e2e8f0;
+    margin-top: auto;
 }
 
 .fd-pill-total-stock {
-    flex: 2;
-    min-width: 240px;
+    flex: 1.85;
+    min-width: 0;
     display: flex;
     align-items: stretch;
     border-radius: 8px;
@@ -301,33 +479,34 @@ body.in-iframe .page-wrapper {
     background: linear-gradient(90deg, #072d63 0%, #003875 100%);
     color: #ffffff;
     font-weight: 800;
-    font-size: 12.5px;
+    font-size: clamp(10px, 0.85vw, 12px);
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 10px;
+    gap: 4px;
+    padding: 4px 8px;
     white-space: nowrap;
 }
 
 .fd-pill-val {
     flex: 1;
+    min-width: 0;
     background: #dcfce7;
     color: #14532d;
-    font-size: 17px;
+    font-size: clamp(12.5px, 1.15vw, 16.5px);
     font-weight: 900;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4px 10px;
-    letter-spacing: 0.3px;
+    padding: 4px 6px;
+    letter-spacing: 0.2px;
     white-space: nowrap !important;
 }
 
 .fd-status-stat-card {
     flex: 1;
-    min-width: 90px;
+    min-width: 0;
     border-radius: 8px;
-    padding: 3px 6px;
+    padding: 3px 4px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -356,95 +535,37 @@ body.in-iframe .page-wrapper {
 }
 
 .fd-stat-title {
-    font-size: 10px;
+    font-size: clamp(8.5px, 0.72vw, 10px);
     font-weight: 800;
     line-height: 1.1;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 3px;
     margin-bottom: 2px;
     white-space: nowrap;
 }
 
 .fd-stat-num {
-    font-size: 17px;
+    font-size: clamp(14px, 1.25vw, 17px);
     font-weight: 900;
     line-height: 1.1;
 }
 
-/* RAW MATERIAL STATUS TABLE */
-.fd-table-rm {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.fd-table-rm th {
-    background: #f1f5f9;
-    color: #002b5c;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3.5px 6px;
-    border: 1px solid #cbd5e1;
-    text-align: center;
-    line-height: 1.2;
-}
-
-.fd-table-rm td {
-    padding: 2.5px 6px;
-    font-size: 11px;
-    border: 1px solid #e2e8f0;
-    color: #0f172a;
-    line-height: 1.2;
-}
-
-.fd-rm-row:nth-child(even) {
-    background-color: #f8fafc;
-}
-
-.fd-rm-item-col {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 700;
-    color: #0f172a;
-}
-
-.fd-rm-icon {
-    width: 16px;
-    height: 16px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-}
-
-.fd-val-col {
-    text-align: right;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-
-/* BOTTOM SECTION GRID - 2 EQUAL CARDS (SALES & PAYMENTS) */
-.fd-bottom-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
 /* STOCK STATUS COLOUR INDICATION DIRECTLY AT BOTTOM OF AAC BRICK STOCK */
 .fd-stock-legend-bottom {
-    padding: 6px 12px;
+    padding: 5px 8px 6px 8px;
     background: #f8fafc;
     border-top: 1.5px solid #e2e8f0;
 }
 
 .fd-legend-title-bar {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
     color: #002b5c;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
-    margin-bottom: 5px;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -452,8 +573,8 @@ body.in-iframe .page-wrapper {
 
 .fd-legend-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
     width: 100%;
 }
 
@@ -461,10 +582,10 @@ body.in-iframe .page-wrapper {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 4px 6px;
+    gap: 5px;
+    padding: 3px 4px;
     border-radius: 6px;
-    font-size: 11.5px;
+    font-size: clamp(9.2px, 0.78vw, 11.2px);
     font-weight: 700;
     border: 1px solid;
     text-align: center;
@@ -490,24 +611,126 @@ body.in-iframe .page-wrapper {
 }
 
 .fd-legend-swatch {
-    width: 18px;
-    height: 12px;
+    width: 14px;
+    height: 10px;
     border-radius: 2px;
     border: 1px solid rgba(0,0,0,0.2);
     flex-shrink: 0;
 }
 
-/* SUB CARDS IN SALES & PAYMENTS */
+.fd-swatch-good { background-color: var(--fd-green-good); border-color: #86efac; }
+.fd-swatch-low { background-color: var(--fd-yellow-low); border-color: #fde047; }
+.fd-swatch-out { background-color: var(--fd-red-out); border-color: #fca5a5; }
+
+/* RAW MATERIAL STATUS TABLE */
+.fd-rm-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.fd-table-rm {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.fd-rm-col-name {
+    width: 35%;
+    text-align: left !important;
+}
+
+.fd-rm-col-num {
+    width: 21%;
+}
+
+.fd-rm-col-avail {
+    width: 23%;
+}
+
+.fd-table-rm th {
+    background: #f1f5f9;
+    color: #002b5c;
+    font-size: clamp(9.5px, 0.78vw, 11px);
+    font-weight: 800;
+    padding: 3px 4px;
+    border: 1px solid #cbd5e1;
+    text-align: center;
+    line-height: 1.15;
+}
+
+.fd-table-rm td {
+    padding: 2.5px 5px;
+    font-size: clamp(9.8px, 0.8vw, 11px);
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.fd-rm-row:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.fd-rm-item-col {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fd-rm-name-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fd-rm-icon {
+    width: 14px;
+    height: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.fd-val-col {
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.fd-avail-val {
+    font-weight: 800;
+    color: #002b5c;
+}
+
+/* ==========================================================================
+   4. BOTTOM SECTION GRID - 2 EQUAL CARDS (SALES & PAYMENTS)
+   ========================================================================== */
+
+.fd-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+}
+
 .fd-sub-cards-wrap {
     display: flex;
     gap: 8px;
-    padding: 6px 10px;
+    padding: 6px 8px;
 }
 
 .fd-sub-stat-card {
     flex: 1;
+    min-width: 0;
     border-radius: 8px;
-    padding: 6px 10px;
+    padding: 6px 8px;
     border: 1.5px solid #cbd5e1;
     display: flex;
     flex-direction: column;
@@ -517,16 +740,17 @@ body.in-iframe .page-wrapper {
 .fd-sub-stat-header {
     display: flex;
     align-items: center;
-    gap: 5px;
-    font-size: 10.5px;
+    gap: 4px;
+    font-size: clamp(9.5px, 0.8vw, 11px);
     font-weight: 800;
     color: #475569;
     margin-bottom: 3px;
-    white-space: nowrap;
+    white-space: normal;
+    line-height: 1.2;
 }
 
 .fd-sub-stat-value {
-    font-size: 17px;
+    font-size: clamp(15px, 1.3vw, 18px);
     font-weight: 900;
     color: #0f172a;
     letter-spacing: 0.2px;
@@ -549,7 +773,7 @@ body.in-iframe .page-wrapper {
     border-color: #fde047;
 }
 
-/* Clean White Theme for Payments Summary KPIs (No background color) */
+/* Clean White Theme for Payments Summary KPIs */
 .fd-theme-white {
     background: #ffffff !important;
     border: 1.5px solid #cbd5e1 !important;
@@ -564,46 +788,48 @@ body.in-iframe .page-wrapper {
     color: #0f172a !important;
 }
 
-/* LEGEND CARD */
-.fd-legend-body {
-    padding: 6px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    justify-content: center;
-}
+/* ==========================================================================
+   5. RESPONSIVE BREAKPOINTS (ONLY STACK BELOW TABLET/NARROW WIDTHS)
+   ========================================================================== */
 
-.fd-legend-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    color: #1e293b;
-    white-space: nowrap;
-}
-
-.fd-legend-swatch {
-    width: 26px;
-    height: 14px;
-    border-radius: 3px;
-    border: 1px solid rgba(0,0,0,0.15);
-}
-
-.fd-swatch-good { background-color: var(--green-good); border-color: #86efac; }
-.fd-swatch-low { background-color: var(--yellow-low); border-color: #fde047; }
-.fd-swatch-out { background-color: var(--red-out); border-color: #fca5a5; }
-
-/* RESPONSIVE */
-@media (max-width: 1200px) {
-    .fd-bottom-grid {
+@media (max-width: 960px) {
+    .fd-top-grid {
         grid-template-columns: 1fr;
     }
 }
 
+@media (max-width: 820px) {
+    .fd-header-banner {
+        flex-wrap: wrap;
+    }
 
-/* Datepicker Elevation & Z-Index */
-.datepicker {
+    .fd-company-title {
+        white-space: normal;
+    }
+
+    .fd-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fd-stock-footer-bar {
+        flex-wrap: wrap;
+    }
+
+    .fd-pill-total-stock {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .fd-legend-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Datepicker Elevation & Z-Index scoped cleanly to Factory Dashboard */
+body.fd-workspace-active .datepicker,
+body[data-page-route="factory_dashboard"] .datepicker,
+.datepicker.fd-datepicker-popup {
     z-index: 99999 !important;
     box-shadow: 0 10px 25px rgba(0, 43, 92, 0.25) !important;
 }

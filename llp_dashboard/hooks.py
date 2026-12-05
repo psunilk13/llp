@@ -25,9 +25,13 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-app_include_css = "/assets/llp_dashboard/css/llp_dashboard.css"
+app_include_css = [
+    "/assets/llp_dashboard/css/llp_dashboard.css",
+    "/assets/llp_dashboard/css/factory_dashboard.css"
+]
 app_include_js = [
-    "/assets/llp_dashboard/js/echarts.min.js"
+    "/assets/llp_dashboard/js/echarts.min.js",
+    "/assets/llp_dashboard/js/factory_dashboard_app.js"
 ]
 # app_include_js = "/assets/llp_dashboard/js/llp_dashboard.js"
 
