@@ -140,7 +140,7 @@ def _query_invoice_ledger(from_date=None, to_date=None, invoice_no=None, custome
             si.outstanding_amount AS due_amount,
             DATEDIFF(CURDATE(), COALESCE(si.due_date, si.posting_date)) AS due_days_raw,
             CASE
-                WHEN si.status = 'Overdue' OR COALESCE(si.due_date, si.posting_date) < CURDATE() THEN 1
+                WHEN si.status = 'Overdue' THEN 1
                 ELSE 0
             END AS is_overdue,
             {REF_EMP_SQL} AS ref_employee
